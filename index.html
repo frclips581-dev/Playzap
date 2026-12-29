@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PlayZap - Free Online Browser Games</title>
+<title>PlayZap - Free Online Games</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 body{background:#121520;color:#fff;padding:16px}
@@ -39,7 +39,7 @@ footer a{color:#00e5ff;text-decoration:none}
 <button class="cat" onclick="setCat('arcade',this)">Arcade</button>
 </nav>
 <main class="grid" id="grid"></main>
-<section class="about"><h3>About PlayZap</h3><p>Play free online HTML5 games instantly on desktop and mobile with no downloads required.</p></section>
+<section class="about"><h3>About PlayZap</h3><p>Play free online HTML5 games instantly in your browser.</p></section>
 <footer>© 2026 PlayZap Games | <a href="privacy.html">Privacy Policy</a></footer>
 <div id="modal">
 <div class="mhead"><h3 id="mTitle"></h3><div><button class="btn" style="background:#00e5ff;color:#000;margin-right:6px" onclick="fs()">Fullscreen</button><button class="btn" onclick="closeG()">✕ Close</button></div></div>
@@ -49,21 +49,9 @@ footer a{color:#00e5ff;text-decoration:none}
 <script>
 const H1="html5."+"gamemonetize."+"co",H2="img."+"gamemonetize."+"com";
 const games=[
-["Blocky 3D Tycoon","tycoon","lx6spufe3cv7lbei6axhu6uu5m1wxsrm","Build your blocky factory empire and upgrade droppers."],
 ["Survival Race","racing","9km7avlf26r9se5gam8028uq4p6drmx1","Drift across collapsing hexagonal platforms."],
-["City Runner 3D","runner","rnwtqdy1aqh9j1v0h9k9xxy0sbh1xicw","Dash through city streets and dodge trains."],
-["Superbike Hero","racing","xadmbez57xew9kcphfpu4gaye4bt38t1","Hit turbo boosts and race across European circuits."],
-["Golf Battle","arcade","w0ij1igcyt8yd96ppelksxcwulp0inye","Aim your shot and sink the ball in fewest strokes."],
-["Pixel City Runner 3D","runner","weunk7w3qew7lmj7zhcqgg20t4bkwq5t","Sprint across a retro voxel cityscape."],
-["Glam Guru Puzzle","puzzle","21eu6rt7ye7pem4rv5d6k2cjunhihhzn","Match colorful tiles to unlock makeovers."],
-["Hero Rescue Puzzle","puzzle","3596x93682lmj4cn7mrtldmfhviig7jj","Pull pins in order to defeat monsters and get treasure."],
-["Tom & Jerry Run","runner","a6d9kqfsjxbpdktw6p8j11z8bm776t8h","Dash away from Tom and grab cheese slices."],
-["Melon Sandbox Online","arcade","efoxwtdtls927pvhs87y0t895n7esdf8","Experiment with ragdoll physics in an open sandbox."],
-["Noob vs Zombie 2","action","mjcgbzq9z7xfzzwgsb15a1g3vn3r4m8t","Defeat blocky zombie hordes across platform levels."],
-["Among Us Space Rush","runner","3iaqi4b196ujgycgvjnxhegwcj0y4617","Leap across space platforms and rescue crewmates."],
-["Stick Duel: Medieval Wars","action","7yt89sszsvq0j0y7frzuxhuksbhneynl","Swing medieval weapons in physics duels."],
-["Save the Kitten","puzzle","t4v0qrawern26uvsty9514lwespe8e8r","Draw lines to protect the kitten from bees."],
-["Building Empire Tycoon","tycoon","413fyel12hcjjicekxbtkf0mqrfggsi2","Construct skyscrapers and grow your city fortune."]
+["Blocky 3D Tycoon","tycoon","lx6spufe3cv7lbei6axhu6uu5m1wxsrm","Build your blocky factory empire."],
+["City Runner 3D","runner","rnwtqdy1aqh9j1v0h9k9xxy0sbh1xicw","Dash through city streets and dodge trains."]
 ];
 const grid=document.getElementById("grid");
 games.forEach(g=>{
