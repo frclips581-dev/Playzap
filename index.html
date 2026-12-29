@@ -1,157 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PlayZap - Free Online Browser Games</title>
-  <meta name="description" content="Play 39+ free online HTML5 games instantly on PlayZap. Enjoy 3D runners, racing, action, tycoons, and puzzles on desktop and mobile." />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: #121520; color: #fff; padding: 20px; display: flex; flex-direction: column; min-height: 100vh; }
-    header { max-width: 1200px; width: 100%; margin: 0 auto 15px auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; background: #1c2132; padding: 15px 25px; border-radius: 16px; }
-    .logo { font-size: 1.8rem; font-weight: 800; color: #00e5ff; letter-spacing: 1px; }
-    .logo span { color: #ff4081; }
-    #searchBar { padding: 10px 16px; border-radius: 25px; border: none; outline: none; background: #282f47; color: #fff; width: 260px; font-size: 0.95rem; }
-    .categories { max-width: 1200px; width: 100%; margin: 0 auto 20px auto; display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; }
-    .cat-btn { background: #1c2132; color: #cbd5e1; border: 1px solid #2d354d; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; white-space: nowrap; }
-    .cat-btn.active, .cat-btn:hover { background: #00e5ff; color: #000; border-color: #00e5ff; }
-    .grid { max-width: 1200px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 18px; }
-    .game-card { background: #1c2132; border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; position: relative; aspect-ratio: 1 / 1; display: flex; flex-direction: column; justify-content: flex-end; }
-    .game-card:hover { transform: translateY(-6px) scale(1.03); box-shadow: 0 10px 20px rgba(0,229,255,0.25); }
-    .game-card img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
-    .game-title { position: relative; z-index: 2; padding: 10px; background: linear-gradient(transparent, rgba(0,0,0,0.9)); font-weight: 700; font-size: 0.95rem; text-align: center; }
-    #playerModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 12, 18, 0.96); z-index: 100; flex-direction: column; align-items: center; justify-content: center; padding: 15px; overflow-y: auto; }
-    .player-header { width: 100%; max-width: 960px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .btn { background: #ff4081; color: #fff; border: none; padding: 8px 18px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
-    iframe { width: 100%; max-width: 960px; height: 68vh; border: none; border-radius: 16px; background: #000; }
-    .game-info-box { width: 100%; max-width: 960px; background: #1c2132; padding: 12px 18px; border-radius: 12px; margin-top: 10px; font-size: 0.9rem; color: #cbd5e1; }
-    .about-section { max-width: 1200px; width: 100%; margin: 40px auto 20px auto; background: #1c2132; padding: 20px 25px; border-radius: 16px; color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; }
-    .about-section h2 { color: #00e5ff; margin-bottom: 8px; font-size: 1.2rem; }
-    footer { max-width: 1200px; width: 100%; margin: 10px auto 0 auto; padding: 15px; text-align: center; color: #94a3b8; font-size: 0.85rem; border-top: 1px solid #282f47; }
-    footer a { color: #00e5ff; text-decoration: none; margin: 0 10px; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlayZap - Free Online Browser Games</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#121520;color:#fff;padding:16px}
+header,.cats,.grid,.about,footer{max-width:1200px;margin:0 auto 16px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:#1c2132;padding:14px 20px;border-radius:16px}
+.logo{font-size:1.7rem;font-weight:800;color:#00e5ff}.logo span{color:#ff4081}
+#search{padding:10px 16px;border-radius:25px;border:none;background:#282f47;color:#fff;width:240px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.cat{background:#1c2132;color:#cbd5e1;border:1px solid #2d354d;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:600;white-space:nowrap}
+.cat.active{background:#00e5ff;color:#000;border-color:#00e5ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.card{background:#1c2132;border-radius:16px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:1/1;display:flex;align-items:flex-end}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.title{position:relative;z-index:2;width:100%;padding:8px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-weight:700;font-size:.9rem;text-align:center}
+#modal{display:none;position:fixed;inset:0;background:rgba(10,12,18,.96);z-index:100;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+.mhead{width:100%;max-width:960px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.btn{background:#ff4081;color:#fff;border:none;padding:8px 16px;border-radius:20px;font-weight:700;cursor:pointer}
+iframe{width:100%;max-width:960px;height:68vh;border:none;border-radius:16px;background:#000}
+.info,.about{width:100%;max-width:960px;background:#1c2132;padding:12px 16px;border-radius:12px;margin-top:10px;font-size:.9rem;color:#cbd5e1}
+.about{max-width:1200px;margin-top:32px}
+footer{text-align:center;color:#94a3b8;font-size:.85rem;padding-top:12px;border-top:1px solid #282f47}
+footer a{color:#00e5ff;text-decoration:none}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">PLAY<span>ZAP</span></div>
-    <input type="text" id="searchBar" placeholder="Search 39 games..." onkeyup="filterGames()" />
-  </header>
-
-  <nav class="categories">
-    <button class="cat-btn active" onclick="filterCategory('all', this)">All Games (39)</button>
-    <button class="cat-btn" onclick="filterCategory('action', this)">Action</button>
-    <button class="cat-btn" onclick="filterCategory('racing', this)">Racing</button>
-    <button class="cat-btn" onclick="filterCategory('runner', this)">Runners</button>
-    <button class="cat-btn" onclick="filterCategory('tycoon', this)">Tycoon</button>
-    <button class="cat-btn" onclick="filterCategory('puzzle', this)">Puzzle</button>
-    <button class="cat-btn" onclick="filterCategory('arcade', this)">Arcade</button>
-  </nav>
-
-  <main class="grid" id="gameGrid"></main>
-
-  <section class="about-section" id="about">
-    <h2>About PlayZap Free Online Games</h2>
-    <p>PlayZap offers instant access to handpicked HTML5 browser games across action, racing, endless runner, tycoon, puzzle, and arcade genres. Every game runs directly in your browser on desktop and mobile with no downloads required.</p>
-  </section>
-
-  <footer>
-    <p>© 2026 PlayZap Games | <a href="privacy.html">Privacy Policy</a> | <a href="#about">About</a></p>
-  </footer>
-
-  <div id="playerModal">
-    <div class="player-header">
-      <h2 id="currentGameTitle">Game Title</h2>
-      <div>
-        <button class="btn" style="background:#00e5ff; color:#000; margin-right:8px;" onclick="goFullscreen()">Fullscreen</button>
-        <button class="btn" onclick="closeGame()">✕ Close</button>
-      </div>
-    </div>
-    <iframe id="gameFrame" src="" allowfullscreen></iframe>
-    <div class="game-info-box" id="currentGameDesc">How to play instructions appear here.</div>
-  </div>
-
-  <script>
-    const GM_GAME_HOST = "html5." + "gamemonetize." + "co";
-    const GM_IMG_HOST = "img." + "gamemonetize." + "com";
-
-    const games = [
-      { title: "Blocky 3D Tycoon", cat: "tycoon", id: "lx6spufe3cv7lbei6axhu6uu5m1wxsrm", desc: "Build your blocky factory empire, collect cash, and buy droppers using WASD, arrow keys, or touch joystick." },
-      { title: "Survival Race", cat: "racing", id: "9km7avlf26r9se5gam8028uq4p6drmx1", desc: "Drift across collapsing hexagonal platforms and stay on the track longer than your rivals." },
-      { title: "City Runner 3D", cat: "runner", id: "rnwtqdy1aqh9j1v0h9k9xxy0sbh1xicw", desc: "Dash through city streets, dodge trains and barriers, and collect coins by swiping or using arrow keys." },
-      { title: "Superbike Hero", cat: "racing", id: "xadmbez57xew9kcphfpu4gaye4bt38t1", desc: "Lean into tight corners, hit turbo boosts, and weave past rival riders across European circuits." },
-      { title: "Golf Battle", cat: "arcade", id: "w0ij1igcyt8yd96ppelksxcwulp0inye", desc: "Drag and release to aim your shot, avoid water hazards, and sink your ball in the fewest strokes." },
-      { title: "Pixel City Runner 3D", cat: "runner", id: "weunk7w3qew7lmj7zhcqgg20t4bkwq5t", desc: "Sprint across a retro voxel cityscape, leap over obstacles, and beat your high score." },
-      { title: "Glam Guru Puzzle", cat: "puzzle", id: "21eu6rt7ye7pem4rv5d6k2cjunhihhzn", desc: "Match colorful tiles and solve relaxing logic puzzles to unlock stylish makeovers." },
-      { title: "Hero Rescue Puzzle", cat: "puzzle", id: "3596x93682lmj4cn7mrtldmfhviig7jj", desc: "Pull the pins in the right order to defeat monsters, avoid lava, and claim the treasure." },
-      { title: "Clumsy Bird", cat: "arcade", url: "https://" + "ellisonleao.github." + "io/clumsy-bird/", thumb: "https://" + "raw.githubusercontent." + "com/ellisonleao/clumsy-bird/master/data/img/bg.png", desc: "Tap the screen or press Spacebar to flap through the pipes without crashing." },
-      { title: "KEEL POP!", cat: "arcade", id: "jocgrr3kuq8wo62jejam9tcrhdnrh5ty", desc: "Aim and pop colorful bubbles to clear the board and rack up combo points." },
-      { title: "Rumble Trail", cat: "racing", id: "o1zgzbicoz4n678qgwstw2ndm8i8f87p", desc: "Race across bumpy off-road trails, balance your vehicle over jumps, and reach the finish line." },
-      { title: "Nitronight", cat: "racing", id: "qfpwfz1tomnc0e5k7kl1g93p8bw16gzb", desc: "Hit nitro boosts at high speed through neon-lit highways and dodge late-night traffic." },
-      { title: "Rogue Coast Pursuit", cat: "racing", id: "l5dpq42avjgk2zhc5k5lxudwze9slai7", desc: "Outrun police interceptors along winding coastal highways using sharp drifts." },
-      { title: "Demolition Derby Bash", cat: "racing", id: "ir8ux5493h1kwzsht0fpbqkap1wk6hyf", desc: "Smash into rival cars inside the arena and be the last vehicle standing." },
-      { title: "SWAT Outpost 3D", cat: "action", id: "gcxzobb0mpr65bsi4hh9qny46yr3fqqs", desc: "Defend your tactical outpost against waves of attackers using precision shooting." },
-      { title: "Evolution Simulator", cat: "tycoon", id: "rnngyjz7c618y4crj6eunvne8gm7stpw", desc: "Collect DNA, evolve creatures through stages, and dominate your ecosystem." },
-      { title: "Parkwise 3D", cat: "puzzle", id: "650r4ahmmde6zh4uudnifmy9c1ly4et0", desc: "Draw clean paths to guide every car into its matching parking spot without crashing." },
-      { title: "City Runner Dash", cat: "runner", id: "ad4h3cqnv164pdohliwa2b6zcugo0k5g", desc: "Sprint, jump, and slide past urban obstacles in an endless high-speed dash." },
-      { title: "Mumbai Rush: Tuk Tuk 3D", cat: "runner", id: "cdbdon34qc2x9gvgdst2qg1oonqgwseb", desc: "Weave a turbo-charged tuk-tuk through bustling streets and collect golden coins." },
-      { title: "Moto Blitz X", cat: "racing", id: "4jcg1q9v419be5tc8ei6k6x8rey46wu0", desc: "Pull stunts and speed past competitors on futuristic motocross tracks." },
-      { title: "SIEGE BREAK", cat: "action", id: "svodpakl01pxxwihhy4a5ob54ugu26jb", desc: "Command your squad to breach enemy fortifications and capture the stronghold." },
-      { title: "SWAT OPS: Bodycamera", cat: "action", id: "8rvylw8o88om6j2he8n17c9e5jp5x7bz", desc: "Clear rooms tactically in a realistic bodycam-style first-person shooter." },
-{ title: "Stickman Prison Warriors", cat: "action", id: "ef5utfw1l3drq2dfojdsef2cc0clga6t", desc: "Battle rival stickman fighters and fight your way out of maximum security." },
-{ title: "Minicraft: Imposter War", cat: "action", id: "jzc1121aizqha1ukkc8flbx1dqsql9su", desc: "Survive blocky arena battles and defeat imposters with upgraded weapons." },
-{ title: "Save the Kitten", cat: "puzzle", id: "t4v0qrawern26uvsty9514lwespe8e8r", desc: "Draw protective lines to shield the kitten from hazards and hungry bees." },
-{ title: "Ultimate Flying Car", cat: "racing", id: "yqbipdebtjz8q97zamh7utwjdrs1bh1e", desc: "Switch between street driving and jet-powered flight across a 3D city." },
-{ title: "Stickman Ghost Online", cat: "action", id: "qsd2h427rg6z6gza2xekqsdwgk1dwksa", desc: "Slash through shadow enemies with ninja swords and acrobatic combos." },
-{ title: "Noob vs Zombie 2", cat: "action", id: "mjcgbzq9z7xfzzwgsb15a1g3vn3r4m8t", desc: "Help Noob defeat blocky zombie hordes and escape traps across platform levels." },
-{ title: "Get On Top Touch", cat: "arcade", id: "ilnafv1nkh5b0qwxgiy8wv4haz2fy3fg", desc: "Out-balance your opponent in hilarious physics-based 1v1 wrestling duels." },
-{ title: "Fairway Solitaire", cat: "puzzle", id: "k2ry2h1iqplf0qqnl2qw33fbb09fyugi", desc: "Clear golf-themed card courses by matching cards one rank higher or lower." },
-{ title: "Zumba Mania", cat: "puzzle", id: "03yns70hfztn5480rjr3pfrg55z22e23", desc: "Shoot colored marbles into the rolling chain to match three and stop them reaching the end." },
-{ title: "Tom & Jerry Run", cat: "runner", id: "a6d9kqfsjxbpdktw6p8j11z8bm776t8h", desc: "Help Jerry dash away from Tom, leap over obstacles, and grab cheese slices." },
-{ title: "Stick Duel: Medieval Wars", cat: "action", id: "7yt89sszsvq0j0y7frzuxhuksbhneynl", desc: "Swing medieval weapons in physics duels to knock out your opponent." },
-{ title: "Stick Archer Champion", cat: "action", id: "sau8efctplff566hb06hzx5jyhgu6xyd", desc: "Adjust your bow angle and power to land headshots on rival stickman archers." },
-{ title: "Among Us Space Rush", cat: "runner", id: "3iaqi4b196ujgycgvjnxhegwcj0y4617", desc: "Leap across floating space platforms and rescue crewmates in an endless space run." },
-{ title: "Parking Jam Delivery", cat: "puzzle", id: "2m5wywysh674dh6wstym87iazvsftblg", desc: "Slide blocked cars out of crowded lots in the right sequence to clear the traffic jam." },
-{ title: "Cat Chaos Simulator", cat: "arcade", id: "vhxukgbizbfklsz08hfws4z9uipn4yo0", desc: "Play as a mischievous house cat knocking over vases and causing chaos." },
-{ title: "Building Empire Tycoon", cat: "tycoon", id: "413fyel12hcjjicekxbtkf0mqrfggsi2", desc: "Construct skyscrapers, upgrade businesses, and grow your city tycoon fortune." },
-{ title: "Melon Sandbox Online", cat: "arcade", id: "efoxwtdtls927pvhs87y0t895n7esdf8", desc: "Experiment with ragdoll physics, vehicles, and contraptions in an open sandbox." }
+<header><div class="logo">PLAY<span>ZAP</span></div><input id="search" placeholder="Search games..." onkeyup="filter()"></header>
+<nav class="cats">
+<button class="cat active" onclick="setCat('all',this)">All</button>
+<button class="cat" onclick="setCat('action',this)">Action</button>
+<button class="cat" onclick="setCat('racing',this)">Racing</button>
+<button class="cat" onclick="setCat('runner',this)">Runners</button>
+<button class="cat" onclick="setCat('tycoon',this)">Tycoon</button>
+<button class="cat" onclick="setCat('puzzle',this)">Puzzle</button>
+<button class="cat" onclick="setCat('arcade',this)">Arcade</button>
+</nav>
+<main class="grid" id="grid"></main>
+<section class="about"><h3>About PlayZap</h3><p>Play free online HTML5 games instantly on desktop and mobile with no downloads required.</p></section>
+<footer>© 2026 PlayZap Games | <a href="privacy.html">Privacy Policy</a></footer>
+<div id="modal">
+<div class="mhead"><h3 id="mTitle"></h3><div><button class="btn" style="background:#00e5ff;color:#000;margin-right:6px" onclick="fs()">Fullscreen</button><button class="btn" onclick="closeG()">✕ Close</button></div></div>
+<iframe id="frame" allowfullscreen></iframe>
+<div class="info" id="mDesc"></div>
+</div>
+<script>
+const H1="html5."+"gamemonetize."+"co",H2="img."+"gamemonetize."+"com";
+const games=[
+["Blocky 3D Tycoon","tycoon","lx6spufe3cv7lbei6axhu6uu5m1wxsrm","Build your blocky factory empire and upgrade droppers."],
+["Survival Race","racing","9km7avlf26r9se5gam8028uq4p6drmx1","Drift across collapsing hexagonal platforms."],
+["City Runner 3D","runner","rnwtqdy1aqh9j1v0h9k9xxy0sbh1xicw","Dash through city streets and dodge trains."],
+["Superbike Hero","racing","xadmbez57xew9kcphfpu4gaye4bt38t1","Hit turbo boosts and race across European circuits."],
+["Golf Battle","arcade","w0ij1igcyt8yd96ppelksxcwulp0inye","Aim your shot and sink the ball in fewest strokes."],
+["Pixel City Runner 3D","runner","weunk7w3qew7lmj7zhcqgg20t4bkwq5t","Sprint across a retro voxel cityscape."],
+["Glam Guru Puzzle","puzzle","21eu6rt7ye7pem4rv5d6k2cjunhihhzn","Match colorful tiles to unlock makeovers."],
+["Hero Rescue Puzzle","puzzle","3596x93682lmj4cn7mrtldmfhviig7jj","Pull pins in order to defeat monsters and get treasure."],
+["Tom & Jerry Run","runner","a6d9kqfsjxbpdktw6p8j11z8bm776t8h","Dash away from Tom and grab cheese slices."],
+["Melon Sandbox Online","arcade","efoxwtdtls927pvhs87y0t895n7esdf8","Experiment with ragdoll physics in an open sandbox."],
+["Noob vs Zombie 2","action","mjcgbzq9z7xfzzwgsb15a1g3vn3r4m8t","Defeat blocky zombie hordes across platform levels."],
+["Among Us Space Rush","runner","3iaqi4b196ujgycgvjnxhegwcj0y4617","Leap across space platforms and rescue crewmates."],
+["Stick Duel: Medieval Wars","action","7yt89sszsvq0j0y7frzuxhuksbhneynl","Swing medieval weapons in physics duels."],
+["Save the Kitten","puzzle","t4v0qrawern26uvsty9514lwespe8e8r","Draw lines to protect the kitten from bees."],
+["Building Empire Tycoon","tycoon","413fyel12hcjjicekxbtkf0mqrfggsi2","Construct skyscrapers and grow your city fortune."]
 ];
-const grid = document.getElementById("gameGrid");
-games.forEach(g => {
-const gameUrl = g.id ? ("https://" + GM_GAME_HOST + "/" + g.id + "/") : g.url;
-const thumbUrl = g.id ? ("https://" + GM_IMG_HOST + "/" + g.id + "/512x512.jpg") : g.thumb;
-const card = document.createElement("div");
-card.className = "game-card";
-card.setAttribute("data-category", g.cat);
-card.innerHTML = <img src="${thumbUrl}" alt="${g.title}" loading="lazy"><div class="game-title">${g.title}</div>;
-card.onclick = () => openGame(g.title, gameUrl, g.desc);
-grid.appendChild(card);
+const grid=document.getElementById("grid");
+games.forEach(g=>{
+const c=document.createElement("div");c.className="card";c.dataset.cat=g[1];
+c.innerHTML=`<img src="https://${H2}/${g[2]}/512x512.jpg" loading="lazy"><div class="title">${g[0]}</div>`;
+c.onclick=()=>{document.getElementById("mTitle").innerText=g[0];document.getElementById("mDesc").innerText=g[3];document.getElementById("frame").src=`https://${H1}/${g[2]}/`;document.getElementById("modal").style.display="flex";};
+grid.appendChild(c);
 });
-function openGame(title, url, desc) {
-document.getElementById("currentGameTitle").innerText = title;
-document.getElementById("currentGameDesc").innerText = desc;
-document.getElementById("gameFrame").src = url;
-document.getElementById("playerModal").style.display = "flex";
-}
-function closeGame() {
-document.getElementById("gameFrame").src = "";
-document.getElementById("playerModal").style.display = "none";
-}
-function goFullscreen() {
-const iframe = document.getElementById("gameFrame");
-if (iframe.requestFullscreen) iframe.requestFullscreen();
-else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
-}
-function filterGames() {
-const query = document.getElementById("searchBar").value.toLowerCase();
-document.querySelectorAll(".game-card").forEach(card => {
-const title = card.querySelector(".game-title").innerText.toLowerCase();
-card.style.display = title.includes(query) ? "flex" : "none";
-});
-}
-function filterCategory(category, btn) {
-document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-btn.classList.add("active");
-document.querySelectorAll(".game-card").forEach(card => {
-card.style.display = (category === "all" || card.getAttribute("data-category") === category) ? "flex" : "none";
-});
-        }
+function closeG(){document.getElementById("frame").src="";document.getElementById("modal").style.display="none";}
+function fs(){const f=document.getElementById("frame");(f.requestFullscreen||f.webkitRequestFullscreen).call(f);}
+function filter(){const q=document.getElementById("search").value.toLowerCase();document.querySelectorAll(".card").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?"flex":"none");}
+function setCat(cat,b){document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".card").forEach(c=>c.style.display=(cat==="all"||c.dataset.cat===cat)?"flex":"none");}
+</script>
+</body>
+</html>
