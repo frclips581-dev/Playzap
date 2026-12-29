@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayZap - Free Online Browser Games</title>
+  <meta name="description" content="Play free online HTML5 games instantly on PlayZap. No downloads required—enjoy 3D runners, tycoons, and puzzles on desktop and mobile." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #121520; color: #fff; padding: 20px; display: flex; flex-direction: column; min-height: 100vh; }
+    header { max-width: 1200px; width: 100%; margin: 0 auto 15px auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; background: #1c2132; padding: 15px 25px; border-radius: 16px; }
+    .logo { font-size: 1.8rem; font-weight: 800; color: #00e5ff; letter-spacing: 1px; }
+    .logo span { color: #ff4081; }
+    #searchBar { padding: 10px 16px; border-radius: 25px; border: none; outline: none; background: #282f47; color: #fff; width: 260px; font-size: 0.95rem; }
+    .categories { max-width: 1200px; width: 100%; margin: 0 auto 20px auto; display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; }
+    .cat-btn { background: #1c2132; color: #cbd5e1; border: 1px solid #2d354d; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; white-space: nowrap; }
+    .cat-btn.active, .cat-btn:hover { background: #00e5ff; color: #000; border-color: #00e5ff; }
+    .grid { max-width: 1200px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 18px; }
+    .game-card { background: #1c2132; border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; position: relative; aspect-ratio: 1 / 1; display: flex; flex-direction: column; justify-content: flex-end; }
+    .game-card:hover { transform: translateY(-6px) scale(1.03); box-shadow: 0 10px 20px rgba(0,229,255,0.25); }
+    .game-card img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .game-title { position: relative; z-index: 2; padding: 10px; background: linear-gradient(transparent, rgba(0,0,0,0.9)); font-weight: 700; font-size: 0.95rem; text-align: center; }
+    #playerModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 12, 18, 0.96); z-index: 100; flex-direction: column; align-items: center; justify-content: center; padding: 15px; overflow-y: auto; }
+    .player-header { width: 100%; max-width: 960px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .btn { background: #ff4081; color: #fff; border: none; padding: 8px 18px; border-radius: 20px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+    iframe { width: 100%; max-width: 960px; height: 68vh; border: none; border-radius: 16px; background: #000; }
+    .game-info-box { width: 100%; max-width: 960px; background: #1c2132; padding: 12px 18px; border-radius: 12px; margin-top: 10px; font-size: 0.9rem; color: #cbd5e1; }
+    .about-section { max-width: 1200px; width: 100%; margin: 40px auto 20px auto; background: #1c2132; padding: 20px 25px; border-radius: 16px; color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; }
+    .about-section h2 { color: #00e5ff; margin-bottom: 8px; font-size: 1.2rem; }
+    footer { max-width: 1200px; width: 100%; margin: 10px auto 0 auto; padding: 15px; text-align: center; color: #94a3b8; font-size: 0.85rem; border-top: 1px solid #282f47; }
+    footer a { color: #00e5ff; text-decoration: none; margin: 0 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">PLAY<span>ZAP</span></div>
+    <input type="text" id="searchBar" placeholder="Search games..." onkeyup="filterGames()" />
+  </header>
+  <nav class="categories">
+    <button class="cat-btn active" onclick="filterCategory('all', this)">All Games</button>
+    <button class="cat-btn" onclick="filterCategory('tycoon', this)">Tycoon</button>
+    <button class="cat-btn" onclick="filterCategory('runner', this)">Runners</button>
+    <button class="cat-btn" onclick="filterCategory('puzzle', this)">Puzzle</button>
+    <button class="cat-btn" onclick="filterCategory('arcade', this)">Arcade</button>
+  </nav>
+  <main class="grid" id="gameGrid">
+    <div class="game-card" data-category="tycoon" onclick="openGame('Blocky 3D Tycoon', 'https://gamemonetize.co', 'Build your blocky factory empire, collect cash, buy droppers, and unlock new areas using WASD, arrow keys, or touch joystick.')">
+      <img src="https://gamemonetize.com" alt="Blocky 3D Tycoon">
+      <div class="game-title">Blocky 3D Tycoon</div>
+    </div>
+    <div class="game-card" data-category="runner" onclick="openGame('City Runner 3D', 'https://gamemonetize.co', 'Dash through busy city streets, dodge oncoming trains and barriers, and collect coins by swiping or using arrow keys.')">
+      <img src="https://gamemonetize.com" alt="City Runner 3D">
+      <div class="game-title">City Runner 3D</div>
+    </div>
+    <div class="game-card" data-category="runner" onclick="openGame('Pixel City Runner 3D', 'https://gamemonetize.co', 'Sprint across a retro voxel cityscape, leap over obstacles, and beat your high score in this fast-paced endless runner.')">
+      <img src="https://gamemonetize.com" alt="Pixel City Runner 3D">
+      <div class="game-title">Pixel City Runner 3D</div>
+    </div>
+    <div class="game-card" data-category="puzzle" onclick="openGame('Glam Guru Puzzle', 'https://gamemonetize.co', 'Match colorful tiles and solve relaxing logic puzzles to unlock stylish makeovers and new levels.')">
+      <img src="https://gamemonetize.com" alt="Glam Guru Puzzle">
+      <div class="game-title">Glam Guru Puzzle</div>
+    </div>
+    <div class="game-card" data-category="arcade" onclick="openGame('Hextris', 'https://hextris.io', 'Rotate the central hexagon using Left/Right arrows or tapping the sides of the screen to match three or more falling colored blocks.')">
+      <img src="https://githubusercontent.com" alt="Hextris">
+      <div class="game-title">Hextris</div>
+    </div>
+    <div class="game-card" data-category="puzzle" onclick="openGame('2048', 'https://play2048.co', 'Slide numbered tiles on the grid using arrow keys or swipes to combine matching numbers and reach the 2048 tile.')">
+      <img src="https://wikimedia.org" alt="2048">
+      <div class="game-title">2048</div>
+    </div>
+    <div class="game-card" data-category="arcade" onclick="openGame('Clumsy Bird', 'https://github.io', 'Tap the screen or press Spacebar to flap through the pipes without crashing in this classic arcade reflex challenge.')">
+      <img src="https://githubusercontent.com" alt="Clumsy Bird">
+      <div class="game-title">Clumsy Bird</div>
+    </div>
+  </main>
+  <section class="about-section" id="about">
+    <h2>About PlayZap Free Online Games</h2>
+    <p>PlayZap offers instant access to handpicked HTML5 browser games across action, endless runner, tycoon, and puzzle genres. Every game runs directly in your web browser on desktop computers, Chromebooks, tablets, and mobile phones with no downloads or installations required.</p>
+  </section>
+  <footer>
+    <p>© 2026 PlayZap Games | <a href="privacy.html">Privacy Policy</a> | <a href="#about">About</a></p>
+  </footer>
+  <div id="playerModal">
+    <div class="player-header">
+      <h2 id="currentGameTitle">Game Title</h2>
+      <div>
+        <button class="btn" style="background:#00e5ff; color:#000; margin-right:8px;" onclick="goFullscreen()">Fullscreen</button>
+        <button class="btn" onclick="closeGame()">✕ Close</button>
+      </div>
+    </div>
+    <iframe id="gameFrame" src="" allowfullscreen></iframe>
+    <div class="game-info-box" id="currentGameDesc">How to play instructions appear here.</div>
+  </div>
+  <script>
+    function openGame(title, url, desc) {
+      document.getElementById('currentGameTitle').innerText = title;
+      document.getElementById('currentGameDesc').innerText = desc;
+      document.getElementById('gameFrame').src = url;
+      document.getElementById('playerModal').style.display = 'flex';
+    }
+    function closeGame() {
+      document.getElementById('gameFrame').src = '';
+      document.getElementById('playerModal').style.display = 'none';
+    }
+    function goFullscreen() {
+      const iframe = document.getElementById('gameFrame');
+      if (iframe.requestFullscreen) iframe.requestFullscreen();
+      else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
+    }
+    function filterGames() {
+      const query = document.getElementById('searchBar').value.toLowerCase();
+      document.querySelectorAll('.game-card').forEach(card => {
+        const title = card.querySelector('.game-title').innerText.toLowerCase();
+        card.style.display = title.includes(query) ? 'flex' : 'none';
+      });
+    }
+    function filterCategory(category, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.game-card').forEach(card => {
+        card.style.display = (category === 'all' || card.getAttribute('data-category') === category) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
