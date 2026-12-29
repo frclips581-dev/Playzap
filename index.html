@@ -70,6 +70,9 @@
   </div>
 
   <script>
+    const GM_GAME_HOST = "html5." + "gamemonetize." + "co";
+    const GM_IMG_HOST = "img." + "gamemonetize." + "com";
+
     const games = [
       { title: "Blocky 3D Tycoon", cat: "tycoon", id: "lx6spufe3cv7lbei6axhu6uu5m1wxsrm", desc: "Build your blocky factory empire, collect cash, and buy droppers using WASD, arrow keys, or touch joystick." },
       { title: "Survival Race", cat: "racing", id: "9km7avlf26r9se5gam8028uq4p6drmx1", desc: "Drift across collapsing hexagonal platforms and stay on the track longer than your rivals." },
@@ -79,14 +82,14 @@
       { title: "Pixel City Runner 3D", cat: "runner", id: "weunk7w3qew7lmj7zhcqgg20t4bkwq5t", desc: "Sprint across a retro voxel cityscape, leap over obstacles, and beat your high score." },
       { title: "Glam Guru Puzzle", cat: "puzzle", id: "21eu6rt7ye7pem4rv5d6k2cjunhihhzn", desc: "Match colorful tiles and solve relaxing logic puzzles to unlock stylish makeovers." },
       { title: "Hero Rescue Puzzle", cat: "puzzle", id: "3596x93682lmj4cn7mrtldmfhviig7jj", desc: "Pull the pins in the right order to defeat monsters, avoid lava, and claim the treasure." },
-      { title: "Hextris", cat: "arcade", url: "https://hextris.io", thumb: "https://githubusercontent.com", desc: "Rotate the central hexagon to match three or more falling colored blocks." },
-      { title: "Clumsy Bird", cat: "arcade", url: "https://github.io", thumb: "https://githubusercontent.com", desc: "Tap the screen or press Spacebar to flap through the pipes without crashing." }
+      { title: "Hextris", cat: "arcade", url: "https://" + "hextris." + "io/", thumb: "https://" + "raw.githubusercontent." + "com/Hextris/hextris/gh-pages/images/twitter-opengraph.png", desc: "Rotate the central hexagon to match three or more falling colored blocks." },
+      { title: "Clumsy Bird", cat: "arcade", url: "https://" + "ellisonleao.github." + "io/clumsy-bird/", thumb: "https://" + "raw.githubusercontent." + "com/ellisonleao/clumsy-bird/master/data/img/bg.png", desc: "Tap the screen or press Spacebar to flap through the pipes without crashing." }
     ];
 
     const grid = document.getElementById("gameGrid");
     games.forEach(g => {
-      const gameUrl = g.id ? "https://gamemonetize.co" + g.id + "/" : g.url;
-      const thumbUrl = g.id ? "https://gamemonetize.com" + g.id + "/512x512.jpg" : g.thumb;
+      const gameUrl = g.id ? ("https://" + GM_GAME_HOST + "/" + g.id + "/") : g.url;
+      const thumbUrl = g.id ? ("https://" + GM_IMG_HOST + "/" + g.id + "/512x512.jpg") : g.thumb;
       const card = document.createElement("div");
       card.className = "game-card";
       card.setAttribute("data-category", g.cat);
@@ -131,4 +134,3 @@
   </script>
 </body>
 </html>
-
